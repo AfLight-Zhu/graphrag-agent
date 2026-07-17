@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg-base: #070b14;
+  --color-bg-elevated: #0d1324;
+  --color-bg-overlay: #111a2e;
+  --color-border: #1e2d4a;
+  --color-text-primary: #e8edf7;
+  --color-text-secondary: #8b9bb8;
+  --color-text-muted: #5c6b85;
+  --color-accent: #4f8cff;
+  --color-accent-hover: #6ba0ff;
+  --color-accent-glow: rgba(79, 140, 255, 0.35);
+  --color-success: #3ecf8e;
+  --color-warning: #f5a623;
+  --color-error: #ff6b6b;
+  --color-citation-bg: rgba(79, 140, 255, 0.25);
+  --color-citation-border: #4f8cff;
+  --entity-component: #4f8cff;
+  --entity-concept: #9b59b6;
+  --entity-configuration: #f5a623;
+  --entity-format: #3ecf8e;
+  --entity-relationship: #ff6b6b;
+  --entity-organization: #2dd4bf;
+  --entity-event: #fb923c;
+  --entity-metric: #f472b6;
+  --entity-time: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: 'PingFang SC', 'Microsoft YaHei', Inter, system-ui, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+@layer components {
+  .glass-panel {
+    @apply border border-white/10 backdrop-blur-md;
+    background-color: rgba(13, 19, 36, 0.82);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  }
+
+  .stat-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-all duration-200;
+  }
+
+  .nav-item-active {
+    background-color: rgba(79, 140, 255, 0.15);
+    color: var(--color-accent);
+    box-shadow: 0 0 12px rgba(79, 140, 255, 0.18);
+    border: 1px solid rgba(79, 140, 255, 0.2);
+  }
+
+  .nav-item-inactive {
+    @apply text-secondary hover:bg-white/5 hover:text-primary;
+  }
+
+  .graph-grid-bg {
+    background-color: var(--color-bg-base);
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(79, 140, 255, 0.08), transparent 45%),
+      linear-gradient(rgba(79, 140, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79, 140, 255, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 36px 36px, 36px 36px;
+    animation: gridDrift 24s linear infinite;
+  }
+
+  .tech-input {
+    @apply w-full rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm text-primary placeholder:text-muted outline-none transition;
+  }
+
+  .tech-input:focus {
+    border-color: rgba(79, 140, 255, 0.5);
+    box-shadow: 0 0 12px rgba(79, 140, 255, 0.18);
+  }
+
+  .tech-select {
+    @apply rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm text-primary outline-none transition;
+  }
+
+  .tech-select:focus {
+    border-color: rgba(79, 140, 255, 0.5);
+  }
+}
+
+/* vis-network canvas overrides */
+.vis-network canvas {
+  outline: none;
+}
+
+.vis-network .vis-navigation {
+  opacity: 0.85;
+}
+
+@keyframes gridDrift {
+  0% { background-position: 0 0, 0 0, 0 0; }
+  100% { background-position: 0 0, 36px 36px, 36px 36px; }
+}

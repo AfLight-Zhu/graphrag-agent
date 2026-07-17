@@ -1,0 +1,34 @@
+{
+  "model": "deepseek-chat",
+  "temperature": 0.0,
+  "max_workers": 1,
+  "max_char_buffer": 2000,
+  "prompt_description": "从文档文本中提取以下结构化信息，用于 GraphRAG 知识图谱索引：\n1. component（组件）：系统、框架、工具名称\n2. concept（概念）：技术概念、处理流程\n3. configuration（配置项）：模型版本、语言等配置参数\n4. format（数据格式）：文件格式、输出类型\n\n要求：\n- 使用原文中的精确文本片段，不要改写或概括\n- 为每个实体提供有意义的 attributes 属性",
+  "examples": [
+    {
+      "text": "GraphRAG 使用 MinerU 作为文档解析前置层，输出 Markdown 和 JSON 格式。",
+      "extractions": [
+        {
+          "extraction_class": "component",
+          "extraction_text": "GraphRAG",
+          "attributes": {"role": "主系统"}
+        },
+        {
+          "extraction_class": "component",
+          "extraction_text": "MinerU",
+          "attributes": {"role": "文档解析前置层"}
+        },
+        {
+          "extraction_class": "format",
+          "extraction_text": "Markdown",
+          "attributes": {"category": "输出格式"}
+        },
+        {
+          "extraction_class": "format",
+          "extraction_text": "JSON",
+          "attributes": {"category": "输出格式"}
+        }
+      ]
+    }
+  ]
+}

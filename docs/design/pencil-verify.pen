@@ -1,0 +1,42 @@
+{
+  "version": "1",
+  "name": "Pencil 接入验证",
+  "variables": {
+    "color.accent": { "type": "color", "value": "#4f8cff" }
+  },
+  "children": [
+    {
+      "id": "verify-root",
+      "type": "frame",
+      "x": 0,
+      "y": 0,
+      "width": 480,
+      "height": 240,
+      "layout": "vertical",
+      "fill": "#0b1020",
+      "padding": [24, 24],
+      "gap": 12,
+      "alignItems": "center",
+      "justifyContent": "center",
+      "children": [
+        {
+          "id": "verify-title",
+          "type": "text",
+          "content": "Pencil 接入成功",
+          "fill": "#e8edf7",
+          "fontSize": 20,
+          "fontFamily": "PingFang SC",
+          "fontWeight": 600
+        },
+        {
+          "id": "verify-sub",
+          "type": "text",
+          "content": "若能看到此画布，说明 Pencil 扩展工作正常",
+          "fill": "#8b9bb8",
+          "fontSize": 14,
+          "fontFamily": "PingFang SC"
+        }
+      ]
+    }
+  ]
+}

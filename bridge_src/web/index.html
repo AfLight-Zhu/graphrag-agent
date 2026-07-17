@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BridgePipeline 知识图谱可视化</title>
+  <script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #141b2d;
+      --border: #243049;
+      --text: #e8edf7;
+      --muted: #8b9bb8;
+      --accent: #4f8cff;
+      --ok: #3ecf8e;
+      --warn: #f5a623;
+      --component: #4f8cff;
+      --concept: #9b59b6;
+      --configuration: #f5a623;
+      --format: #3ecf8e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(180deg, #121a2e, var(--bg));
+    }
+    header h1 { margin: 0; font-size: 1.35rem; font-weight: 600; }
+    header p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 16px;
+      padding: 16px;
+      height: calc(100vh - 88px);
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .panel h2 {
+      margin: 0;
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+    }
+    .upload-zone {
+      margin: 16px;
+      padding: 28px 16px;
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .upload-zone:hover, .upload-zone.dragover {
+      border-color: var(--accent);
+      background: rgba(79, 140, 255, 0.08);
+    }
+    .upload-zone input { display: none; }
+    .steps { padding: 0 16px 8px; }
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .step .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+    .step.active .dot { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .step.done .dot { background: var(--ok); }
+    .step.done { color: var(--text); }
+    .log-box, .extract-box {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 16px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+    .log-line { color: var(--muted); margin-bottom: 4px; word-break: break-all; }
+    .extract-item {
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.03);
+      border-left: 3px solid var(--accent);
+      animation: fadeIn 0.3s ease;
+    }
+    .extract-item .cls {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.85;
+    }
+    .extract-item .text { font-weight: 600; margin-top: 2px; }
+    .extract-item .attrs { color: var(--muted); font-size: 0.75rem; margin-top: 4px; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    #graph {
+      flex: 1;
+      min-height: 0;
+      background: radial-gradient(circle at 30% 20%, #1a2540 0%, var(--panel) 55%);
+    }
+    .graph-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .stats span { margin-left: 12px; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      background: rgba(79,140,255,0.15);
+      color: var(--accent);
+    }
+    .status-idle .badge { background: rgba(139,155,184,0.15); color: var(--muted); }
+    .status-running .badge { background: rgba(79,140,255,0.2); color: var(--accent); }
+    .status-done .badge { background: rgba(62,207,142,0.15); color: var(--ok); }
+    .status-error .badge { background: rgba(255,90,90,0.15); color: #ff6b6b; }
+    .legend { display: flex; gap: 10px; flex-wrap: wrap; padding: 8px 16px 12px; font-size: 0.75rem; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>BridgePipeline 可视化</h1>
+      <p>PDF → MinerU → LangExtract → 知识图谱 · GraphRAG 索引阶段</p>
+    </div>
+    <div id="statusBar" class="status-idle">
+      <span class="badge" id="statusText">等待上传</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="panel">
+      <h2>文档上传 & 流程</h2>
+      <label class="upload-zone" id="uploadZone">
+        <input type="file" id="fileInput" accept=".pdf,application/pdf" />
+        <div>点击或拖拽 PDF 到此处</div>
+        <div style="color:var(--muted);font-size:0.8rem;margin-top:6px;">自动触发 MinerU 解析 + LangExtract 抽取</div>
+      </label>
+      <div class="steps" id="steps">
+        <div class="step" data-step="mineru"><span class="dot"></span>MinerU 文档解析</div>
+        <div class="step" data-step="adapt"><span class="dot"></span>Bridge 适配层</div>
+        <div class="step" data-step="extract"><span class="dot"></span>LangExtract 抽取</div>
+        <div class="step" data-step="kg"><span class="dot"></span>知识图谱构建</div>
+      </div>
+      <h2>实时日志</h2>
+      <div class="log-box" id="logBox"></div>
+      <h2>抽取结果 <span id="extractCount" style="color:var(--muted)">(0)</span></h2>
+      <div class="extract-box" id="extractBox"></div>
+    </div>
+
+    <div class="panel">
+      <div class="graph-header">
+        <strong>知识图谱</strong>
+        <div class="stats" id="graphStats">
+          <span>节点 0</span><span>边 0</span>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--component)"></i>component</span>
+        <span><i style="background:var(--concept)"></i>concept</span>
+        <span><i style="background:var(--configuration)"></i>configuration</span>
+        <span><i style="background:var(--format)"></i>format</span>
+      </div>
+      <div id="graph"></div>
+    </div>
+  </div>
+
+  <script>
+    const LABEL_COLORS = {
+      component: "#4f8cff",
+      concept: "#9b59b6",
+      configuration: "#f5a623",
+      format: "#3ecf8e",
+      relationship: "#ff6b6b",
+      entity: "#8b9bb8",
+    };
+
+    const uploadZone = document.getElementById("uploadZone");
+    const fileInput = document.getElementById("fileInput");
+    const logBox = document.getElementById("logBox");
+    const extractBox = document.getElementById("extractBox");
+    const extractCount = document.getElementById("extractCount");
+    const statusBar = document.getElementById("statusBar");
+    const statusText = document.getElementById("statusText");
+    const graphStats = document.getElementById("graphStats");
+
+    let network = null;
+    let extractTotal = 0;
+
+    function setStatus(mode, text) {
+      statusBar.className = mode;
+      statusText.textContent = text;
+    }
+
+    function log(msg) {
+      const div = document.createElement("div");
+      div.className = "log-line";
+      div.textContent = msg;
+      logBox.appendChild(div);
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    function setStep(name) {
+      document.querySelectorAll(".step").forEach((el) => {
+        const step = el.dataset.step;
+        el.classList.remove("active", "done");
+        if (step === name) el.classList.add("active");
+      });
+    }
+
+    function markStepDone(name) {
+      const el = document.querySelector(`.step[data-step="${name}"]`);
+      if (el) { el.classList.remove("active"); el.classList.add("done"); }
+    }
+
+    function addExtraction(data) {
+      extractTotal += 1;
+      extractCount.textContent = `(${extractTotal})`;
+      const color = LABEL_COLORS[data.extraction_class] || "#8b9bb8";
+      const item = document.createElement("div");
+      item.className = "extract-item";
+      item.style.borderLeftColor = color;
+      const attrs = data.attributes ? JSON.stringify(data.attributes) : "";
+      item.innerHTML = `
+        <div class="cls" style="color:${color}">${data.extraction_class}</div>
+        <div class="text">${data.extraction_text}</div>
+        ${attrs ? `<div class="attrs">${attrs}</div>` : ""}`;
+      extractBox.appendChild(item);
+      extractBox.scrollTop = extractBox.scrollHeight;
+    }
+
+    function renderGraph(nodes, edges) {
+      const visNodes = nodes.map((n, i) => ({
+        id: n.id,
+        label: n.name,
+        group: n.label,
+        title: `${n.label}: ${n.name}\n${JSON.stringify(n.properties || {}, null, 0)}`,
+        color: {
+          background: LABEL_COLORS[n.label] || "#8b9bb8",
+          border: "#1a2540",
+          highlight: { background: "#fff", border: "#4f8cff" },
+        },
+        font: { color: "#fff", size: 14 },
+        shape: "dot",
+        size: 22,
+      }));
+
+      const visEdges = edges.map((e, i) => ({
+        id: `e${i}`,
+        from: findNodeId(nodes, e.source),
+        to: findNodeId(nodes, e.target),
+        label: e.type || "",
+        arrows: "to",
+        color: { color: "#5a6a8a", highlight: "#4f8cff" },
+        font: { color: "#8b9bb8", size: 11, align: "middle" },
+        smooth: { type: "continuous" },
+      })).filter((e) => e.from && e.to);
+
+      // 无边时按同页块添加弱关联虚线，便于可视化
+      if (visEdges.length === 0 && visNodes.length > 1) {
+        for (let i = 0; i < visNodes.length - 1; i++) {
+          visEdges.push({
+            id: `infer${i}`,
+            from: visNodes[i].id,
+            to: visNodes[i + 1].id,
+            dashes: true,
+            color: { color: "rgba(90,106,138,0.35)" },
+            width: 1,
+          });
+        }
+      }
+
+      const container = document.getElementById("graph");
+      const data = { nodes: new vis.DataSet(visNodes), edges: new vis.DataSet(visEdges) };
+      const options = {
+        physics: {
+          stabilization: true,
+          barnesHut: { gravitationalConstant: -3200, springLength: 140 },
+        },
+        interaction: { hover: true, tooltipDelay: 120 },
+        layout: { improvedLayout: true },
+      };
+      if (network) network.destroy();
+      network = new vis.Network(container, data, options);
+      graphStats.innerHTML = `<span>节点 ${visNodes.length}</span><span>边 ${visEdges.length}</span>`;
+    }
+
+    function findNodeId(nodes, name) {
+      const hit = nodes.find((n) => n.name === name || n.id.endsWith(":" + name));
+      return hit ? hit.id : null;
+    }
+
+    async function handleFile(file) {
+      if (!file || !file.name.toLowerCase().endsWith(".pdf")) {
+        alert("请上传 PDF 文件");
+        return;
+      }
+      logBox.innerHTML = "";
+      extractBox.innerHTML = "";
+      extractTotal = 0;
+      extractCount.textContent = "(0)";
+      setStatus("status-running", "处理中...");
+      setStep("mineru");
+
+      const form = new FormData();
+      form.append("file", file);
+      const resp = await fetch("/api/pipeline/upload", { method: "POST", body: form });
+      if (!resp.ok) {
+        const err = await resp.json();
+        setStatus("status-error", "上传失败");
+        log(err.detail || "上传失败");
+        return;
+      }
+      const { job_id } = await resp.json();
+      log(`任务已创建: ${job_id}`);
+      listenEvents(job_id);
+    }
+
+    function listenEvents(jobId) {
+      const source = new EventSource(`/api/pipeline/jobs/${jobId}/events`);
+      source.onmessage = (ev) => {
+        const payload = JSON.parse(ev.data);
+        const { type, data } = payload;
+        if (type === "stream_end") {
+          source.close();
+          if (data.status === "completed") {
+            setStatus("status-done", "完成");
+            markStepDone("kg");
+            fetchResult(jobId);
+          } else {
+            setStatus("status-error", "失败");
+          }
+          return;
+        }
+        handleEvent(type, data);
+      };
+      source.onerror = () => {
+        source.close();
+        fetch(`/api/pipeline/jobs/${jobId}`).then((r) => r.json()).then((j) => {
+          if (j.status === "completed") fetchResult(jobId);
+        });
+      };
+    }
+
+    function handleEvent(type, data) {
+      switch (type) {
+        case "uploaded":
+          log(`已上传: ${data.filename} (${(data.size / 1024).toFixed(1)} KB)`);
+          break;
+        case "mineru_started":
+          setStep("mineru");
+          log(data.message);
+          break;
+        case "mineru_log":
+          if (data.line.includes("Pipeline") || data.line.includes("MVP") || data.line.includes("PASS"))
+            log(data.line);
+          break;
+        case "mineru_done":
+          markStepDone("mineru");
+          log(`MinerU 完成: ${data.mineru_output_dir}`);
+          break;
+        case "bridge_adapt_started":
+          setStep("adapt");
+          log(data.message);
+          break;
+        case "bridge_adapt_done":
+          markStepDone("adapt");
+          log(`适配完成 · uuid=${data.mineru_uuid} · 文本 ${data.full_md_chars_normalized} 字符`);
+          break;
+        case "langextract_started":
+          setStep("extract");
+          log(data.message);
+          break;
+        case "langextract_done":
+          log(`LangExtract 完成: ${data.extraction_count} 个实体`);
+          break;
+        case "extraction":
+          addExtraction(data);
+          break;
+        case "kg_build_started":
+          setStep("kg");
+          log(data.message);
+          break;
+        case "kg_done":
+          markStepDone("kg");
+          log(`图谱构建: ${data.node_count} 节点, ${data.edge_count} 边`);
+          break;
+        case "completed":
+          log(`Pipeline 完成 · 总耗时 ${data.elapsed_sec}s`);
+          break;
+        case "error":
+          setStatus("status-error", "错误");
+          log(`错误: ${data.message}`);
+          break;
+      }
+    }
+
+    async function fetchResult(jobId) {
+      const resp = await fetch(`/api/pipeline/jobs/${jobId}/result`);
+      if (!resp.ok) return;
+      const result = await resp.json();
+      renderGraph(result.nodes || [], result.edges || []);
+    }
+
+    uploadZone.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files[0]) handleFile(fileInput.files[0]);
+    });
+    uploadZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      uploadZone.classList.add("dragover");
+    });
+    uploadZone.addEventListener("dragleave", () => uploadZone.classList.remove("dragover"));
+    uploadZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      uploadZone.classList.remove("dragover");
+      if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+    });
+  </script>
+</body>
+</html>

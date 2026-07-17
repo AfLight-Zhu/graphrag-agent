@@ -1,0 +1,378 @@
+{
+  "schema_version": "1.0",
+  "pipeline": "AgenticRAG",
+  "stage": "graphrag_query",
+  "source_stem": "sample",
+  "document_id": "sample_790efced-6053-41e5-b9bf-75c7d820026a",
+  "bridge_index_ref": "E:\\20260409project\\GraphRAG-Agent1\\GraphRAG-Agent\\bridge_src\\output\\sample\\bridge_index.json",
+  "index_strategy": "kg_keyword_only",
+  "index_summary": {
+    "block_count": 8,
+    "entity_count": 9,
+    "edge_count": 0,
+    "embedding_model": null,
+    "chunk_unit": "mineru_block"
+  },
+  "entities": [
+    {
+      "id": "component:MinerU",
+      "label": "component",
+      "name": "MinerU",
+      "properties": {
+        "role": "cloud parsing pipeline"
+      },
+      "provenance": {
+        "document_id": "sample_790efced-6053-41e5-b9bf-75c7d820026a",
+        "mineru_uuid": "790efced-6053-41e5-b9bf-75c7d820026a",
+        "source_stem": "sample",
+        "char_interval": {
+          "start_pos": 3,
+          "end_pos": 9
+        },
+        "alignment_status": "match_exact",
+        "block": {
+          "page_idx": 0,
+          "bbox_norm": [
+            47,
+            38,
+            396,
+            59
+          ],
+          "block_type": "title",
+          "source_file": "790efced-6053-41e5-b9bf-75c7d820026a_content_list_v2.json"
+        }
+      }
+    },
+    {
+      "id": "component:GraphRAG",
+      "label": "component",
+      "name": "GraphRAG",
+      "properties": {
+        "role": "主系统"
+      },
+      "provenance": {
+        "document_id": "sample_790efced-6053-41e5-b9bf-75c7d820026a",
+        "mineru_uuid": "790efced-6053-41e5-b9bf-75c7d820026a",
+        "source_stem": "sample",
+        "char_interval": {
+          "start_pos": 197,
+          "end_pos": 205
+        },
+        "alignment_status": "match_exact",
+        "block": {
+          "page_idx": 0,
+          "bbox_norm": [
+            45,
+            164,
+            949,
+            210
+          ],
+          "block_type": "paragraph",
+          "source_file": "790efced-6053-41e5-b9bf-75c7d820026a_content_list_v2.json"
+        }
+      }
+    },
+    {
+      "id": "concept:document parsing front-end layer",
+      "label": "concept",
+      "name": "document parsing front-end layer",
+      "properties": {
+        "description": "MinerU作为文档解析前置层"
+      },
+      "provenance": {
+        "document_id": "sample_790efced-6053-41e5-b9bf-75c7d820026a",
+        "mineru_uuid": "790efced-6053-41e5-b9bf-75c7d820026a",
+        "source_stem": "sample",
+        "char_interval": {
+          "start_pos": 225,
+          "end_pos": 257
+        },
+        "alignment_status": "match_exact",
+        "block": {
+          "page_idx": 0,
+          "bbox_norm": [
+            45,
+            164,
+            949,
+            210
+          ],
+          "block_type": "paragraph",
+          "source_file": "790efced-6053-41e5-b9bf-75c7d820026a_content_list_v2.json"
+        }
+      }
+    },
+    {
+      "id": "concept:structure extraction testing",
+      "label": "concept",
+      "name": "structure extraction testing",
+      "properties": {
+        "description": "用于结构提取测试"
+      },
+      "provenance": {
+        "document_id": "sample_790efced-6053-41e5-b9bf-75c7d820026a",
+        "mineru_uuid": "790efced-6053-41e5-b9bf-75c7d820026a",
+        "source_stem": "sample",
+        "char_interval": {
+          "start_pos": 146,
+          "end_pos": 174
+        },
+        "alignment_status": "match_fuzzy",
+        "block": {
+          "page_idx": 0,
+          "bbox_norm": [
+            45,
+            70,
+            949,
+            117
+          ],
+          "block_type": "paragraph",
+          "source_file": "790efced-6053-41e5-b9bf-75c7d820026a_content_list_v2.json"
+        }
+      }
+    },
+    {
+      "id": "configuration:Model",
+      "label": "configuration",
+      "name": "Model",
+      "properties": {
+        "value": "vlm"
+      },
+      "provenance": {
+        "document_id": "sample_790efced-6053-41e5-b9bf-75c7d820026a",
+        "mineru_uuid": "790efced-6053-41e5-b9bf-75c7d820026a",
+        "source_stem": "sample",
+        "char_interval": {
+          "start_pos": 360,
+          "end_pos": 365
+        },
+        "alignment_status": "match_fuzzy",
+        "block": {
+          "page_idx": 0,
+          "bbox_norm": [
+            45,
+            253,
+            618,
+            335
+          ],
+          "block_type": "table",
+          "source_file": "790efced-6053-41e5-b9bf-75c7d820026a_content_list_v2.json"
+        }
+      }
+    },
+    {
+      "id": "configuration:Language",
+      "label": "configuration",
+      "name": "Language",
+      "properties": {
+        "value": "ch"
+      },
+      "provenance": {
+        "document_id": "sample_790efced-6053-41e5-b9bf-75c7d820026a",
+        "mineru_uuid": "790efced-6053-41e5-b9bf-75c7d820026a",
+        "source_stem": "sample",
+        "char_interval": {
+          "start_pos": 372,
+          "end_pos": 380
+        },
+        "alignment_status": "match_fuzzy",
+        "block": {
+          "page_idx": 0,
+          "bbox_norm": [
+            45,
+            253,
+            618,
+            335
+          ],
+          "block_type": "table",
+          "source_file": "790efced-6053-41e5-b9bf-75c7d820026a_content_list_v2.json"
+        }
+      }
+    },
+    {
+      "id": "format:PDF",
+      "label": "format",
+      "name": "PDF",
+      "properties": {
+        "category": "输入格式"
+      },
+      "provenance": {
+        "document_id": "sample_790efced-6053-41e5-b9bf-75c7d820026a",
+        "mineru_uuid": "790efced-6053-41e5-b9bf-75c7d820026a",
+        "source_stem": "sample",
+        "char_interval": {
+          "start_pos": 279,
+          "end_pos": 282
+        },
+        "alignment_status": "match_exact",
+        "block": {
+          "page_idx": 0,
+          "bbox_norm": [
+            45,
+            70,
+            949,
+            117
+          ],
+          "block_type": "paragraph",
+          "source_file": "790efced-6053-41e5-b9bf-75c7d820026a_content_list_v2.json"
+        }
+      }
+    },
+    {
+      "id": "format:Markdown",
+      "label": "format",
+      "name": "Markdown",
+      "properties": {
+        "category": "输出格式"
+      },
+      "provenance": {
+        "document_id": "sample_790efced-6053-41e5-b9bf-75c7d820026a",
+        "mineru_uuid": "790efced-6053-41e5-b9bf-75c7d820026a",
+        "source_stem": "sample",
+        "char_interval": {
+          "start_pos": 288,
+          "end_pos": 296
+        },
+        "alignment_status": "match_exact",
+        "block": {
+          "page_idx": 0,
+          "bbox_norm": [
+            45,
+            164,
+            949,
+            210
+          ],
+          "block_type": "paragraph",
+          "source_file": "790efced-6053-41e5-b9bf-75c7d820026a_content_list_v2.json"
+        }
+      }
+    },
+    {
+      "id": "format:JSON",
+      "label": "format",
+      "name": "JSON",
+      "properties": {
+        "category": "输出格式"
+      },
+      "provenance": {
+        "document_id": "sample_790efced-6053-41e5-b9bf-75c7d820026a",
+        "mineru_uuid": "790efced-6053-41e5-b9bf-75c7d820026a",
+        "source_stem": "sample",
+        "char_interval": {
+          "start_pos": 312,
+          "end_pos": 316
+        },
+        "alignment_status": "match_exact",
+        "block": {
+          "page_idx": 0,
+          "bbox_norm": [
+            45,
+            164,
+            949,
+            210
+          ],
+          "block_type": "paragraph",
+          "source_file": "790efced-6053-41e5-b9bf-75c7d820026a_content_list_v2.json"
+        }
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "page_idx": 0,
+      "block_type": "title",
+      "text": "MinerU MVP Test Document",
+      "bbox_norm": [
+        47,
+        38,
+        396,
+        59
+      ],
+      "source_file": "790efced-6053-41e5-b9bf-75c7d820026a_content_list_v2.json"
+    },
+    {
+      "page_idx": 0,
+      "block_type": "paragraph",
+      "text": "This sample PDF is used to validate the MinerU cloud parsing pipeline. It includes plain text and a simple table for structure extraction testing.",
+      "bbox_norm": [
+        45,
+        70,
+        949,
+        117
+      ],
+      "source_file": "790efced-6053-41e5-b9bf-75c7d820026a_content_list_v2.json"
+    },
+    {
+      "page_idx": 0,
+      "block_type": "title",
+      "text": "1. Introduction",
+      "bbox_norm": [
+        48,
+        137,
+        194,
+        155
+      ],
+      "source_file": "790efced-6053-41e5-b9bf-75c7d820026a_content_list_v2.json"
+    },
+    {
+      "page_idx": 0,
+      "block_type": "paragraph",
+      "text": "GraphRAG uses MinerU as the document parsing front-end layer. The parser converts PDF into Markdown and structured JSON outputs.",
+      "bbox_norm": [
+        45,
+        164,
+        949,
+        210
+      ],
+      "source_file": "790efced-6053-41e5-b9bf-75c7d820026a_content_list_v2.json"
+    },
+    {
+      "page_idx": 0,
+      "block_type": "title",
+      "text": "2. Sample Table",
+      "bbox_norm": [
+        47,
+        231,
+        206,
+        250
+      ],
+      "source_file": "790efced-6053-41e5-b9bf-75c7d820026a_content_list_v2.json"
+    },
+    {
+      "page_idx": 0,
+      "block_type": "table",
+      "text": "<table><tr><td>Item</td><td>Value</td></tr><tr><td>Model</td><td>vlm</td></tr><tr><td>Language</td><td>ch</td></tr></table>",
+      "bbox_norm": [
+        45,
+        253,
+        618,
+        335
+      ],
+      "source_file": "790efced-6053-41e5-b9bf-75c7d820026a_content_list_v2.json"
+    },
+    {
+      "page_idx": 0,
+      "block_type": "title",
+      "text": "3. Formula Example",
+      "bbox_norm": [
+        47,
+        354,
+        243,
+        370
+      ],
+      "source_file": "790efced-6053-41e5-b9bf-75c7d820026a_content_list_v2.json"
+    },
+    {
+      "page_idx": 0,
+      "block_type": "paragraph",
+      "text": "E = mc^2",
+      "bbox_norm": [
+        48,
+        381,
+        137,
+        397
+      ],
+      "source_file": "790efced-6053-41e5-b9bf-75c7d820026a_content_list_v2.json"
+    }
+  ],
+  "edges": []
+}

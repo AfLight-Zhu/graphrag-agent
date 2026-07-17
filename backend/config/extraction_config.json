@@ -1,0 +1,47 @@
+{
+  "model": "deepseek-chat",
+  "temperature": 0.0,
+  "max_workers": 1,
+  "max_char_buffer": 2000,
+  "prompt_description": "从文档文本中提取以下结构化信息，用于 GraphRAG 知识图谱索引：\n1. component（组件/机构）：系统、框架、工具、公司、学校、组织名称\n2. concept（概念）：技术概念、研究方向、课题、方法\n3. configuration（配置项）：年份、版本、语言等参数\n4. format（数据格式）：文件格式、输出类型\n5. relationship（关系）：实体之间的语义关系，必须在 attributes 中提供 source、target、type\n\n关系 type 建议使用：researches、cooperates_with、applied_in、uses、based_on、includes、related_to、studies_at、maintains\n\n要求：\n- 使用原文中的精确文本片段，不要改写或概括\n- 关系三元组必须能在原文中找到依据\n- 为每个实体提供有意义的 attributes 属性",
+  "examples": [
+    {
+      "text": "GraphRAG 使用 MinerU 作为文档解析前置层，输出 Markdown 和 JSON 格式。王芳与百度公司合作开发知识图谱系统。",
+      "extractions": [
+        {
+          "extraction_class": "component",
+          "extraction_text": "GraphRAG",
+          "attributes": {"role": "主系统"}
+        },
+        {
+          "extraction_class": "component",
+          "extraction_text": "MinerU",
+          "attributes": {"role": "文档解析前置层"}
+        },
+        {
+          "extraction_class": "format",
+          "extraction_text": "Markdown",
+          "attributes": {"category": "输出格式"}
+        },
+        {
+          "extraction_class": "relationship",
+          "extraction_text": "GraphRAG 使用 MinerU",
+          "attributes": {
+            "source": "GraphRAG",
+            "target": "MinerU",
+            "type": "uses"
+          }
+        },
+        {
+          "extraction_class": "relationship",
+          "extraction_text": "王芳与百度公司合作",
+          "attributes": {
+            "source": "王芳",
+            "target": "百度公司",
+            "type": "cooperates_with"
+          }
+        }
+      ]
+    }
+  ]
+}
