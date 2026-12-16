@@ -1,5 +1,7 @@
 # GraphRAG Studio
 
+![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-0.110%2B-009485?logo=fastapi&logoColor=white) ![LangGraph](https://img.shields.io/badge/LangGraph-0.2%2B-111827) ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white) ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+
 <p align="center">
   <strong>多模态 RAG 文档智能工作台 · Multimodal RAG Document Intelligence Workbench</strong>
 </p>
@@ -373,6 +375,25 @@ cd frontend && npm run preview
 
 ---
 
+## 测试 · Testing
+
+测试分为两层，均不需要真实业务数据：
+
+| 层级 | 命令 | 说明 |
+|------|------|------|
+| 离线检查（推荐先跑） | `python -m pytest backend/tests/test_offline.py -q` | 纯标准库 `unittest` 用例，不导入需要 API Key 的模块；未安装 pytest 时可运行 `python -m unittest discover -s backend/tests -p "test_offline.py" -v` |
+| API 集成测试 | `cd backend && pytest tests/test_api.py -v` | 依赖 FastAPI / httpx 等后端依赖，覆盖健康检查、文档 CRUD、索引任务与问答；真实索引链路仍需 MinerU / DeepSeek 配置 |
+
+离线测试校验仓库结构、许可与文档章节、`.env.example` 仅含占位符，以及 `app/config.py` 中可安全执行的纯函数（`_is_placeholder_secret`、`resolve_model_version` 等）。CI 使用同一套离线检查，不依赖任何外部服务或密钥，详见 [.github/workflows/ci.yml](.github/workflows/ci.yml)。
+
+## 演示材料 · Demo
+
+前端路由、可访问地址、健康检查 `curl` 示例与截图清单见 [docs/demo/README.md](docs/demo/README.md)。仓库不附带伪造截图；带真实数据的界面截图需在配置 MinerU / DeepSeek Key 后运行前端截取。
+
+## 致谢 · Acknowledgements
+
+项目依赖与许可证来源见 [ATTRIBUTIONS.md](ATTRIBUTIONS.md)。参与贡献请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)，变更记录见 [CHANGELOG.md](CHANGELOG.md)，安全议题的提交方式见 [SECURITY.md](SECURITY.md)。
+
 ## 许可 · License
 
-本项目为内部项目，保留所有权利。
+本项目采用 MIT 许可证，详见 [LICENSE](LICENSE)。
