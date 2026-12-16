@@ -73,7 +73,7 @@ class RepositoryStructureTests(unittest.TestCase):
         "ATTRIBUTIONS.md",
         "docs/ARCHITECTURE.md",
         "docs/demo/README.md",
-        "ci/github-actions/ci.yml",
+        ".github/workflows/ci.yml",
         "backend/tests/test_offline.py",
     )
 
@@ -131,7 +131,7 @@ class RepositoryStructureTests(unittest.TestCase):
         self.assertIn("待补真实截图", text)
 
     def test_ci_is_offline(self) -> None:
-        text = _read("ci/github-actions/ci.yml")
+        text = _read(".github/workflows/ci.yml")
         self.assertIn("pull_request", text)
         self.assertIn("compileall", text)
         self.assertIn("test_offline.py", text)

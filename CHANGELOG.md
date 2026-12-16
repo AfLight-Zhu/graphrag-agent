@@ -10,7 +10,7 @@
 - `docs/ARCHITECTURE.md`：系统分层架构图、索引与问答时序图，以及三隔离 venv、文件契约、SSE 的设计决策说明。
 - `docs/demo/README.md`：真实前端路由、可访问地址、无需密钥的 health `curl` 示例与待补真实截图清单。
 - `backend/tests/test_offline.py`：纯标准库离线检查，覆盖仓库结构、文档章节、环境变量占位符与配置纯函数。
-- `ci/github-actions/ci.yml`：push / PR 时执行 `compileall` 语法检查与离线测试，不依赖任何 API Key 或外部服务。
+- `.github/workflows/ci.yml`：push / PR 时执行 `compileall` 语法检查与离线测试，不依赖任何 API Key 或外部服务。
 - `CONTRIBUTING.md`、`SECURITY.md`、`ATTRIBUTIONS.md`：贡献、安全报告与第三方依赖归属说明。
 
 ### Changed
