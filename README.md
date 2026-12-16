@@ -384,7 +384,7 @@ cd frontend && npm run preview
 | 离线检查（推荐先跑） | `python -m pytest backend/tests/test_offline.py -q` | 纯标准库 `unittest` 用例，不导入需要 API Key 的模块；未安装 pytest 时可运行 `python -m unittest discover -s backend/tests -p "test_offline.py" -v` |
 | API 集成测试 | `cd backend && pytest tests/test_api.py -v` | 依赖 FastAPI / httpx 等后端依赖，覆盖健康检查、文档 CRUD、索引任务与问答；真实索引链路仍需 MinerU / DeepSeek 配置 |
 
-离线测试校验仓库结构、许可与文档章节、`.env.example` 仅含占位符，以及 `app/config.py` 中可安全执行的纯函数（`_is_placeholder_secret`、`resolve_model_version` 等）。CI 使用同一套离线检查，不依赖任何外部服务或密钥，详见 [.github/workflows/ci.yml](.github/workflows/ci.yml)。
+离线测试校验仓库结构、许可与文档章节、`.env.example` 仅含占位符，以及 `app/config.py` 中可安全执行的纯函数（`_is_placeholder_secret`、`resolve_model_version` 等）。CI 使用同一套离线检查，不依赖任何外部服务或密钥，详见 [ci/github-actions/ci.yml](ci/github-actions/ci.yml)。
 
 ## 演示材料 · Demo
 
